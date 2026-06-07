@@ -1,6 +1,17 @@
+export interface EnclaveConfig {
+    privateKey: string;
+    network?: 'mainnet' | 'testnet';
+}
 export interface ProtectOptions {
     shards?: number;
-    network?: 'mainnet' | 'testnet';
+}
+export interface ProtectResult {
+    agentId: string;
+    storageRoots: string[];
+    shardHashes: string[];
+    registerTxHash: string;
+    providers: string[];
+    teeAttestations: string[];
 }
 export interface VerifyResult {
     agentId: string;
@@ -17,18 +28,12 @@ export interface VerifyResult {
         destroyed: boolean;
     }[];
 }
-export declare const enclave: {
-    /**
-     * Protect agent logic by splitting it into encrypted shards
-     * and registering them on 0G Chain
-     */
-    protect: (logic: string, options?: ProtectOptions) => Promise<{
-        agentId: string;
-        shards: number;
-    }>;
-    /**
-     * Verify an agent's execution proof on 0G Chain
-     */
-    verify: (agentId: string) => Promise<VerifyResult>;
-};
-export default enclave;
+export declare class Enclave {
+    private signer;
+    private contract;
+    private indexer;
+    constructor(config: EnclaveConfig);
+    protect(logic: string, options?: ProtectOptions): Promise<ProtectResult>;
+    verify(agentId: string): Promise<VerifyResult>;
+}
+export default Enclave;

@@ -1,6 +1,6 @@
 {
   "name": "enclave-sdk-0g",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Confidential agent-logic execution primitive on 0G Labs",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -19,6 +19,8 @@
   "author": "Web3smallie",
   "license": "MIT",
   "dependencies": {
+    "@0gfoundation/0g-compute-ts-sdk": "^0.8.3",
+    "@0gfoundation/0g-storage-ts-sdk": "^1.2.10",
     "ethers": "^6.0.0"
   },
   "devDependencies": {

@@ -431,9 +431,10 @@ Encrypted payload inaccessible.
 # Running ENCLAVE
 
 ## Install
+## npm SDK
+
 ```bash
-npm install
-```
+npm install enclave-sdk-0g
 
 ## Run Pipeline
 ```bash
@@ -443,11 +444,22 @@ npx ts-node scripts/enclave.ts
 ---
 
 # SDK
+import { Enclave } from 'enclave-sdk-0g';
 
-```ts
-enclave.protect()
-enclave.verify()
-```
+const client = new Enclave({
+  privateKey: process.env.PRIVATE_KEY,
+  network: 'mainnet'
+});
+
+// Protect agent logic across 3 independent TEE enclaves on 0G
+const result = await client.protect(myAgentLogic, { shards: 3 });
+console.log(result.agentId);
+console.log(result.storageRoots);
+console.log(result.teeAttestations);
+
+// Verify execution proof on 0G Chain
+const proof = await client.verify(result.agentId);
+console.log(proof.shards);
 
 ## Project Structure
 
